@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Business Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+              display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        /* Default theme: Clean Navy */
+        --page-bg: #f8fafc;
+        --surface-bg: #ffffff;
+        --surface-alt: #f1f5f9;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --border-color: rgba(148, 163, 184, 0.28);
+        --nav-bg: rgba(255, 255, 255, 0.92);
+        --hero-bg: linear-gradient(135deg, #0b132b 0%, #162447 55%, #1e3a5f 100%);
+        --hero-glow: radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.24), transparent 52%);
+        --hero-text: #ffffff;
+        --hero-muted: #cbd5e1;
+        --hero-card-bg: rgba(255, 255, 255, 0.08);
+        --hero-card-border: rgba(255, 255, 255, 0.16);
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-text: #ffffff;
+        --accent-soft: rgba(37, 99, 235, 0.1);
+        --accent-fg: #1d4ed8;
+        --banner-bg: #070d1f;
+        --banner-text: #e2e8f0;
+      }
+
+      body[data-theme="automotive"] {
+        /* Automotive / Towing: Dark Charcoal + Amber */
+        --page-bg: #0f1115;
+        --surface-bg: #171a21;
+        --surface-alt: #1f242d;
+        --text-primary: #f8fafc;
+        --text-secondary: #9ca3af;
+        --border-color: rgba(255, 255, 255, 0.1);
+        --nav-bg: rgba(15, 17, 21, 0.9);
+        --hero-bg: linear-gradient(135deg, #0b0d10 0%, #151820 55%, #1f1b13 100%);
+        --hero-glow: radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.22), transparent 52%);
+        --hero-text: #ffffff;
+        --hero-muted: #cbd5e1;
+        --hero-card-bg: rgba(255, 255, 255, 0.05);
+        --hero-card-border: rgba(245, 158, 11, 0.25);
+        --accent: #f59e0b;
+        --accent-hover: #d97706;
+        --accent-text: #0f1115;
+        --accent-soft: rgba(245, 158, 11, 0.14);
+        --accent-fg: #fbbf24;
+        --banner-bg: #090a0d;
+        --banner-text: #e5e7eb;
+      }
+
+      body[data-theme="emerald"] {
+        /* Health / Beauty / Local: Light Off-White + Emerald / Slate */
+        --page-bg: #fafaf7;
+        --surface-bg: #ffffff;
+        --surface-alt: #f3f5f2;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --border-color: rgba(15, 23, 42, 0.1);
+        --nav-bg: rgba(250, 250, 247, 0.92);
+        --hero-bg: linear-gradient(135deg, #f3f7f4 0%, #e8f1eb 55%, #eef4f0 100%);
+        --hero-glow: radial-gradient(circle at 82% 20%, rgba(16, 185, 129, 0.18), transparent 55%);
+        --hero-text: #0f172a;
+        --hero-muted: #475569;
+        --hero-card-bg: #ffffff;
+        --hero-card-border: rgba(16, 185, 129, 0.22);
+        --accent: #059669;
+        --accent-hover: #047857;
+        --accent-text: #ffffff;
+        --accent-soft: rgba(5, 150, 105, 0.1);
+        --accent-fg: #047857;
+        --banner-bg: #0f172a;
+        --banner-text: #f1f5f9;
+      }
+
+      body {
+        background-color: var(--page-bg);
+        color: var(--text-primary);
+      }
+
+      .theme-surface {
+        background-color: var(--surface-bg);
+        border-color: var(--border-color);
+      }
+
+      .theme-surface-alt {
+        background-color: var(--surface-alt);
+        border-color: var(--border-color);
+      }
+
+      .theme-nav {
+        background-color: var(--nav-bg);
+        border-color: var(--border-color);
+      }
+
+      .theme-hero {
+        background-image: var(--hero-glow), var(--hero-bg);
+        color: var(--hero-text);
+      }
+
+      .theme-hero-card {
+        background-color: var(--hero-card-bg);
+        border-color: var(--hero-card-border);
+      }
+
+      .theme-accent-btn {
+        background-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .theme-accent-btn:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .theme-accent-soft {
+        background-color: var(--accent-soft);
+        color: var(--accent-fg);
+      }
+
+      .theme-text-muted {
+        color: var(--text-secondary);
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased">
+    <!-- Thin Top Preview Bar -->
+    <div
+      style="background-color: var(--banner-bg); color: var(--banner-text);"
+      class="text-xs py-2 px-4 border-b border-white/10"
+    >
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <p class="flex items-center gap-2">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>
+            Live website preview for <strong id="banner-name" class="font-semibold">Local Business</strong>
+          </span>
+        </p>
+        <a
+          href="#contact"
+          class="font-semibold underline underline-offset-4 hover:opacity-80 transition"
+        >
+          Request Live Site &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 theme-nav backdrop-blur-md border-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3 min-w-0">
+          <span
+            id="nav-initials"
+            class="theme-accent-btn h-9 w-9 rounded-xl font-display font-bold text-sm flex items-center justify-center shrink-0 shadow-xs"
+          >
+            LB
+          </span>
+          <div class="min-w-0">
+            <p
+              id="nav-name"
+              class="font-display font-bold tracking-tight truncate text-sm sm:text-base"
+            >
+              Local Business
+            </p>
+            <p id="nav-subtitle" class="text-[11px] theme-text-muted truncate">
+              Local Service
+            </p>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium theme-text-muted">
+          <a href="#services" class="hover:opacity-80 transition">Services</a>
+          <a href="#trust" class="hover:opacity-80 transition">Why Us</a>
+          <a href="#contact" class="hover:opacity-80 transition">Contact</a>
+        </nav>
+
+        <a
+          id="nav-call-btn"
+          href="#contact"
+          class="theme-accent-btn inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span id="nav-call-label">Get a Quote</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Split Hero Section -->
+    <section id="top" class="theme-hero border-b" style="border-color: var(--border-color);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="theme-accent-soft inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.5" />
+              </svg>
+              <span>Serving <span id="hero-city">Your Area</span></span>
+            </span>
+
+            <span
+              id="hero-rating-badge"
+              class="hidden inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full border"
+              style="border-color: var(--hero-card-border); background-color: var(--hero-card-bg);"
+            >
+              <span class="text-amber-400">&#9733;</span>
+              <span id="hero-rating-text">4.9 Google Rating</span>
+            </span>
+          </div>
+
+          <h1
+            id="hero-headline"
+            class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]"
+          >
+            Dependable Local Service in Your Area
+          </h1>
+
+          <p
+            id="hero-subtext"
+            class="text-base sm:text-lg leading-relaxed max-w-xl"
+            style="color: var(--hero-muted);"
+          >
+            Fast scheduling, honest quotes, and proven local expertise backed by real customer reviews.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              id="hero-call-btn"
+              href="#contact"
+              class="theme-accent-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold shadow-lg transition"
+            >
+              Request Free Quote
+            </a>
+            <a
+              href="#services"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold border transition hover:opacity-85"
+              style="border-color: var(--hero-card-border); background-color: var(--hero-card-bg);"
+            >
+              Explore Services
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase Card (Pure SVG + CSS accents, zero img tags) -->
+        <div class="lg:col-span-5">
+          <div class="theme-hero-card rounded-3xl border p-6 sm:p-7 backdrop-blur-md shadow-2xl space-y-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div
+                  id="hero-icon-wrap"
+                  class="theme-accent-soft h-12 w-12 rounded-2xl flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p id="card-niche-label" class="text-xs font-semibold uppercase tracking-wider opacity-75">
+                    Local Specialist
+                  </p>
+                  <p id="card-name-label" class="font-display font-bold text-base">
+                    Local Business
+                  </p>
+                </div>
+              </div>
+              <span class="theme-accent-soft text-[11px] font-bold px-2.5 py-1 rounded-full">
+                Open Now
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl p-4 border" style="border-color: var(--hero-card-border); background-color: rgba(128,128,128,0.06);">
+                <p class="text-[11px] font-semibold uppercase tracking-wider opacity-70">Customer Rating</p>
+                <p id="card-rating-val" class="font-display text-xl font-extrabold mt-1">Top Rated</p>
+              </div>
+              <div class="rounded-2xl p-4 border" style="border-color: var(--hero-card-border); background-color: rgba(128,128,128,0.06);">
+                <p class="text-[11px] font-semibold uppercase tracking-wider opacity-70">Estimates</p>
+                <p class="font-display text-xl font-extrabold mt-1">100% Free</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl p-4 border space-y-2 text-xs" style="border-color: var(--hero-card-border); background-color: rgba(128,128,128,0.06);">
+              <div class="flex items-center justify-between gap-2">
+                <span class="opacity-70">Service Area</span>
+                <span id="card-city-val" class="font-semibold text-right truncate">Your Area</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="opacity-70">Direct Line</span>
+                <span id="card-phone-val" class="font-semibold font-mono text-right">Inquiry Form</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Point Trust Strip -->
+    <section id="trust" class="theme-surface border-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex items-start gap-3.5">
+          <div class="theme-accent-soft h-10 w-10 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display text-sm font-bold">Verified Local Reputation</h2>
+            <p class="text-xs theme-text-muted mt-1 leading-relaxed">
+              Backed by real local customers who rely on dependable, consistent results.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <div class="theme-accent-soft h-10 w-10 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display text-sm font-bold">Transparent Upfront Pricing</h2>
+            <p class="text-xs theme-text-muted mt-1 leading-relaxed">
+              Clear estimates before work begins so there are never unexpected surprises.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <div class="theme-accent-soft h-10 w-10 rounded-xl flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display text-sm font-bold">Fast Local Response</h2>
+            <p class="text-xs theme-text-muted mt-1 leading-relaxed">
+              Prompt scheduling and direct communication with local specialists.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Card Services Grid -->
+    <section id="services" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="theme-accent-soft inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+          Our Services
+        </span>
+        <h2
+          id="services-heading"
+          class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mt-3"
+        >
+          Core Services
+        </h2>
+        <p id="services-subtext" class="text-sm sm:text-base theme-text-muted mt-2">
+          Focused solutions crafted for quality, reliability, and peace of mind.
+        </p>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- Compact Contact / Quote Card -->
+    <section id="contact" class="pb-16 sm:pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="theme-surface rounded-3xl border shadow-lg p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="theme-accent-soft inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Request a Quote
+          </span>
+          <h2 id="contact-heading" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Ready to Get Started?
+          </h2>
+          <p id="contact-subtext" class="text-sm theme-text-muted leading-relaxed">
+            Call directly or send a quick message and our team will get back to you promptly.
+          </p>
+
+          <div class="theme-surface-alt rounded-2xl border p-4 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 mt-0.5 shrink-0 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.5" />
+              </svg>
+              <span id="contact-address">Your Area</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 shrink-0 opacity-70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <a id="contact-phone-link" href="#contact" class="font-semibold hover:underline">
+                <span id="contact-phone">Available via inquiry form</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <form id="demo-contact-form" class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="lead-name" class="block text-xs font-semibold uppercase tracking-wider theme-text-muted mb-1.5">
+                Your Name
+              </label>
+              <input
+                id="lead-name"
+                type="text"
+                required
+                placeholder="John Doe"
+                class="theme-surface-alt w-full px-3.5 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              />
+            </div>
+            <div>
+              <label for="lead-phone" class="block text-xs font-semibold uppercase tracking-wider theme-text-muted mb-1.5">
+                Phone or Email
+              </label>
+              <input
+                id="lead-phone"
+                type="text"
+                required
+                placeholder="(555) 123-4567"
+                class="theme-surface-alt w-full px-3.5 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="lead-message" class="block text-xs font-semibold uppercase tracking-wider theme-text-muted mb-1.5">
+              Project or Service Needed
+            </label>
+            <textarea
+              id="lead-message"
+              rows="3"
+              required
+              placeholder="Tell us briefly what you need help with..."
+              class="theme-surface-alt w-full px-3.5 py-2.5 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="theme-accent-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition cursor-pointer"
+          >
+            Send Free Quote Request
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="theme-surface border-t py-7 px-4">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs theme-text-muted">
+        <p>&copy; <span id="year"></span> <span id="footer-copy">Local Business</span>. All rights reserved.</p>
+        <p>Preview designed for <span id="footer-name">Local Business</span></p>
+      </div>
+    </footer>
+
+    <!-- Demo Preview Toast -->
+    <div
+      id="demo-toast"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-2xl border border-slate-700"
+    >
+      Demo preview: contact us to activate live form alerts on your domain.
+    </div>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var name = (params.get("name") || "").trim() || "Local Business";
+        var city = (params.get("city") || "").trim() || "Your Area";
+        var niche = (params.get("niche") || "").trim() || "Local Service";
+        var phone = (params.get("phone") || "").trim();
+        var address = (params.get("address") || "").trim() || city;
+        var ratingRaw = (params.get("rating") || "").trim();
+        var reviewsRaw = (params.get("reviews") || "").trim();
+
+        var lowerNiche = niche.toLowerCase();
+
+        // 1. Apply Niche-Aware Visual Theme
+        var automotiveKeywords = [
+          "auto", "repair", "mechanic", "tow", "towing", "roadside",
+          "brake", "tire", "transmission", "collision", "car", "garage", "diesel"
+        ];
+        var emeraldKeywords = [
+          "barber", "salon", "hair", "beauty", "spa", "groom", "health",
+          "dental", "clinic", "wellness", "fitness", "massage", "handyman",
+          "plumb", "clean", "landscap", "garden", "hvac", "electric", "local"
+        ];
+
+        var isAuto = automotiveKeywords.some(function (k) {
+          return lowerNiche.indexOf(k) !== -1;
+        });
+        var isEmerald = !isAuto && emeraldKeywords.some(function (k) {
+          return lowerNiche.indexOf(k) !== -1;
+        });
+
+        if (isAuto) {
+          document.body.setAttribute("data-theme", "automotive");
+        } else if (isEmerald) {
+          document.body.setAttribute("data-theme", "emerald");
+        } else {
+          document.body.setAttribute("data-theme", "navy");
+        }
+
+        // 2. Populate Identity & Copy
+        var words = name.split(/\s+/).filter(Boolean);
+        var initials = words.length === 0
+          ? "LB"
+          : words.length === 1
+            ? words[0].slice(0, 2).toUpperCase()
+            : (words[0][0] + words[1][0]).toUpperCase();
+
+        document.title = name + " — " + niche + " in " + city;
+        document.getElementById("banner-name").textContent = name;
+        document.getElementById("nav-initials").textContent = initials;
+        document.getElementById("nav-name").textContent = name;
+        document.getElementById("nav-subtitle").textContent = niche + " · " + city;
+
+        document.getElementById("hero-city").textContent = city;
+        document.getElementById("hero-headline").textContent =
+          "Trusted " + niche + " in " + city;
+        document.getElementById("hero-subtext").textContent =
+          name + " delivers fast, dependable " + niche.toLowerCase() +
+          " across " + city + " with clear upfront estimates and local accountability.";
+
+        document.getElementById("card-niche-label").textContent = niche;
+        document.getElementById("card-name-label").textContent = name;
+        document.getElementById("card-city-val").textContent = city;
+
+        document.getElementById("services-heading").textContent = niche + " Services";
+        document.getElementById("services-subtext").textContent =
+          "Everything you need from a reliable " + niche.toLowerCase() + " team in " + city + ".";
+        document.getElementById("contact-heading").textContent = "Contact " + name;
+        document.getElementById("contact-subtext").textContent =
+          "Need " + niche.toLowerCase() + " in " + city + "? Reach out directly or request a fast quote.";
+        document.getElementById("contact-address").textContent = address;
+        document.getElementById("footer-copy").textContent = name + " · " + city;
+        document.getElementById("footer-name").textContent = name;
+        document.getElementById("year").textContent = String(new Date().getFullYear());
+
+        // 3. Rating Badge
+        var ratingNum = parseFloat(ratingRaw);
+        if (!isNaN(ratingNum) && ratingNum > 0) {
+          var reviewsNum = parseInt(reviewsRaw, 10);
+          var ratingText = !isNaN(reviewsNum) && reviewsNum > 0
+            ? ratingNum.toFixed(1) + " (" + reviewsNum + " reviews)"
+            : ratingNum.toFixed(1) + " Google Rating";
+          document.getElementById("hero-rating-text").textContent = ratingText;
+          document.getElementById("hero-rating-badge").classList.remove("hidden");
+          document.getElementById("card-rating-val").textContent = ratingNum.toFixed(1) + " ★";
+        }
+
+        // 4. Clickable tel: CTAs
+        var cleanTel = phone.replace(/[^\d+]/g, "");
+        if (cleanTel) {
+          var navBtn = document.getElementById("nav-call-btn");
+          navBtn.href = "tel:" + cleanTel;
+          document.getElementById("nav-call-label").textContent = "Call Now";
+
+          var heroBtn = document.getElementById("hero-call-btn");
+          heroBtn.href = "tel:" + cleanTel;
+          heroBtn.textContent = "Call Now · " + phone;
+
+          document.getElementById("card-phone-val").textContent = phone;
+          document.getElementById("contact-phone").textContent = phone;
+          document.getElementById("contact-phone-link").href = "tel:" + cleanTel;
+        }
+
+        // 5. 4-Card Niche-Aware Services Grid (pure inline SVG icons)
+        var SVG_PATHS = [
+          "M13 10V3L4 14h7v7l9-11h-7z",
+          "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
+          "M12 6V4m0 2a2 2 0 1 0 0 4m0-4a2 2 0 1 1 0 4m-6 8a2 2 0 1 0 0-4m0 4a2 2 0 1 1 0-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 1 0 0-4m0 4a2 2 0 1 1 0-4m0 4v2m0-6V4",
+          "M5 13l4 4L19 7"
+        ];
+
+        var SERVICE_MAP = {
+          "auto": [
+            ["Engine & Diagnostics", "Computerized fault scanning, check-engine lights, and tune-ups."],
+            ["Brakes & Suspension", "Pad, rotor, caliper, strut, and alignment safety service."],
+            ["Oil & Fluid Maintenance", "Synthetic oil changes, cooling flushes, and multi-point checks."],
+            ["Transmission & Electrical", "Alternators, starters, batteries, and drivetrain repairs."]
+          ],
+          "tow": [
+            ["24/7 Emergency Towing", "Rapid flatbed and wheel-lift dispatch across local roads."],
+            ["Roadside Jump & Lockout", "Dead battery jumps, car lockouts, and fuel delivery."],
+            ["Flat Tire & Winch-Out", "Safe roadside tire swaps and off-road recovery."],
+            ["Local & Long Haul", "Careful, insured transport for cars, SUVs, and trucks."]
+          ],
+          "barber": [
+            ["Precision Haircuts & Fades", "Clean skin fades, tapers, and tailored scissor cuts."],
+            ["Beard Trim & Line-Up", "Sharp razor detailing, shaping, and conditioning finish."],
+            ["Hot Towel Shave", "Classic straight-razor shave with soothing steam towels."],
+            ["Walk-Ins & Appointments", "Consistent cuts for every age with minimal wait."]
+          ],
+          "beauty": [
+            ["Custom Styling & Cuts", "Modern cuts, blowouts, and personalized consultations."],
+            ["Skin & Facial Care", "Rejuvenating treatments tailored to your skin goals."],
+            ["Color & Highlights", "Rich, dimensional color using gentle salon formulas."],
+            ["Express Refresh", "Quick touch-ups and grooming before big events."]
+          ],
+          "health": [
+            ["New Patient Exams", "Thorough evaluations with clear, unhurried care plans."],
+            ["Preventive Wellness", "Routine checkups designed to catch issues early."],
+            ["Same-Week Relief Visits", "Fast appointments when discomfort can't wait."],
+            ["Family-Friendly Care", "Comfortable, respectful visits for every generation."]
+          ],
+          "plumb": [
+            ["Leak & Pipe Repair", "Pinpoint hidden leaks and repair damaged lines fast."],
+            ["Drain & Sewer Clearing", "Unclog stubborn kitchen, bath, and main drains."],
+            ["Water Heater Service", "Repair and install tank and tankless hot water units."],
+            ["Fixture Upgrades", "Faucets, toilets, disposals, and shut-off valves."]
+          ],
+          "handyman": [
+            ["General Home Repairs", "Drywall, doors, trim, caulking, and punch-list fixes."],
+            ["Mounting & Assembly", "TVs, shelving, blinds, and furniture installed level."],
+            ["Painting & Touch-Ups", "Crisp interior/exterior paint and weatherproofing."],
+            ["Fixture & Hardware Swaps", "Ceiling fans, lighting, locks, and minor plumbing."]
+          ]
+        };
+
+        var services = null;
+        Object.keys(SERVICE_MAP).forEach(function (key) {
+          if (!services && lowerNiche.indexOf(key) !== -1) {
+            services = SERVICE_MAP[key];
+          }
+        });
+
+        if (!services) {
+          services = [
+            ["Core " + niche, "Experienced specialists delivering dependable local results."],
+            ["Free On-Site Estimates", "Clear, itemized quotes before any work starts."],
+            ["Preventive Maintenance", "Proactive checks that prevent costly surprises."],
+            ["Priority Local Service", "Fast scheduling tailored around " + city + " customers."]
+          ];
+        }
+
+        var grid = document.getElementById("services-grid");
+        services.slice(0, 4).forEach(function (svc, idx) {
+          var card = document.createElement("div");
+          card.className = "theme-surface rounded-2xl border p-6 shadow-xs hover:shadow-md transition flex flex-col gap-3";
+
+          var iconWrap = document.createElement("div");
+          iconWrap.className = "theme-accent-soft h-10 w-10 rounded-xl flex items-center justify-center shrink-0";
+
+          var svgNS = "http://www.w3.org/2000/svg";
+          var svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("class", "w-5 h-5");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2");
+          svg.setAttribute("viewBox", "0 0 24 24");
+
+          var path = document.createElementNS(svgNS, "path");
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("stroke-linejoin", "round");
+          path.setAttribute("d", SVG_PATHS[idx % SVG_PATHS.length]);
+          svg.appendChild(path);
+          iconWrap.appendChild(svg);
+
+          var h3 = document.createElement("h3");
+          h3.className = "font-display text-base font-bold";
+          h3.textContent = svc[0];
+
+          var p = document.createElement("p");
+          p.className = "text-sm theme-text-muted leading-relaxed";
+          p.textContent = svc[1];
+
+          card.appendChild(iconWrap);
+          card.appendChild(h3);
+          card.appendChild(p);
+          grid.appendChild(card);
+        });
+
+        // 6. Form Toast
+        var form = document.getElementById("demo-contact-form");
+        var toast = document.getElementById("demo-toast");
+        if (form && toast) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            toast.classList.remove("hidden");
+            form.reset();
+            window.setTimeout(function () {
+              toast.classList.add("hidden");
+            }, 3200);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
